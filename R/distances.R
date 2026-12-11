@@ -289,7 +289,7 @@ wasserstein_pairwise_distances <- function(
   # TODO: Should the p threshold (currently 6) depend on the tolerance?
   if (p >= 6 && p < Inf) {
     cli::cli_alert_warning(
-      "Values `p ≥ 6` can crash or stall the Wasserstein calculation."
+      "Values `p >= 6` can crash or stall the Wasserstein calculation."
     )
   }
 
