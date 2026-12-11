@@ -98,7 +98,7 @@ expect_equal(wasserstein_distance(X, Y, p = 2, q = 1), sqrt(5), tol = 1e-6)
 # expect_equal(wasserstein_distance(X, Y, p = Inf, q = 1), 2, tol = 1e-6)
 expect_error(
   wasserstein_distance(X, Y, p = Inf, q = 1),
-  "q-bottleneck distances (`q < Inf`) are not yet supported."
+  "q-bottleneck distances.*are not yet supported."
 )
 # Pythagorean
 expect_equal(wasserstein_distance(X, Y, p = 1, q = 2), 1+sqrt(2), tol = 1e-6)
@@ -106,7 +106,7 @@ expect_equal(wasserstein_distance(X, Y, p = 2, q = 2), sqrt(3), tol = 1e-6)
 # expect_equal(wasserstein_distance(X, Y, p = Inf, q = 2), sqrt(2), tol = 1e-4)
 expect_error(
   wasserstein_distance(X, Y, p = Inf, q = 2),
-  "q-bottleneck distances (`q < Inf`) are not yet supported."
+  "q-bottleneck distances.*are not yet supported."
 )
 # supremum (default)
 expect_equal(wasserstein_distance(X, Y, p = 1, q = Inf), 2, tol = 1e-6)
@@ -132,7 +132,7 @@ expect_equal(
 # )
 expect_error(
   as.vector(wasserstein_pairwise_distances(XYZ, p = Inf, q = 1)),
-  "q-bottleneck distances (`q < Inf`) are not yet supported."
+  "q-bottleneck distances.*are not yet supported."
 )
 # Pythagorean
 expect_equal(
@@ -152,7 +152,7 @@ expect_equal(
 # )
 expect_error(
   as.vector(wasserstein_pairwise_distances(XYZ, p = Inf, q = 2)),
-  "q-bottleneck distances (`q < Inf`) are not yet supported."
+  "q-bottleneck distances.*are not yet supported."
 )
 # supremum
 expect_equal(

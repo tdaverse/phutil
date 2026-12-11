@@ -148,7 +148,7 @@ wasserstein_distance <- function(
   if (p >= 6 && p < Inf) {
     cli::cli_alert_warning(
       paste(
-        "Values `p ≥ 6` can crash or stall the Wasserstein calculation;",
+        "Values `p >= 6` can crash or stall the Wasserstein calculation;",
         "for `p = Inf`, use the bottleneck distance (where also `q = Inf`)."
       ),
       wrap = TRUE
@@ -284,7 +284,7 @@ wasserstein_pairwise_distances <- function(
   }
 
   if (p == Inf && q != Inf) cli::cli_abort(
-    "q-bottleneck distances are not yet supported."
+    "q-bottleneck distances (`q < Inf`) are not yet supported."
   )
   # TODO: Should the p threshold (currently 6) depend on the tolerance?
   if (p >= 6 && p < Inf) {
